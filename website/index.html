@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    name="description"
+    content="A controlled chart-caption diagnostic with actual saved local vision-model responses and a source-bound review desk."
+  /><title>Chart Evidence · the axis and the claim</title
+  ><link rel="stylesheet" href="style.css" /><a class="skip" href="#desk"
+    >Skip to chart review</a
+  >
+  <header>
+    <a href="#">Chart Evidence</a>
+    <nav aria-label="Project">
+      <a href="#study">Study</a
+      ><a href="https://github.com/Harsh23Kashyap/chart-evidence"
+        >Code & evidence</a
+      ><button id="theme">Dark view</button
+      ><button id="font">Larger text</button>
+    </nav>
+  </header>
+  <main>
+    <section class="opening">
+      <p class="eyebrow">
+        Chart-caption reasoning / a controlled local experiment
+      </p>
+      <h1>Read the axis.<br />Then the claim.</h1>
+      <div class="opening-bottom">
+        <p class="lead">
+          A chart can be clean while its caption overreaches. Inspect both,
+          using the same authored example across three saved model prompts.
+        </p>
+        <div>
+          <p id="finding">
+            Collection pending. No measured result is shown yet.
+          </p>
+          <p id="axis-finding"></p>
+          <a class="primary" href="#desk">Inspect a missed axis ↓</a>
+        </div>
+      </div>
+    </section>
+    <details class="execution-history">
+      <summary>Why this study needed a separate runtime repair</summary>
+      <p>
+        The original checkpoint returned no final answer in all 144 requests:
+        internal reasoning exhausted its 384-token budget despite the request to
+        disable thinking. That attempt remains in the repository. It cannot
+        support a comparison between prompts. A separately frozen amendment uses
+        the explicit instruction checkpoint and an isolated runtime, retaining
+        the same charts, prompts and token budget. The original planned repeat
+        was deferred; it is not claimed complete.
+      </p>
+    </details>
+    <section id="desk" tabindex="-1" aria-labelledby="desk-title">
+      <div class="section-head">
+        <h2 id="desk-title">Two ways to mislead.</h2>
+        <p>48 authored pairs · 12 value families · Qwen3-VL 2B Instruct</p>
+      </div>
+      <p id="loading" role="status">Loading completed, checked collections…</p>
+      <div id="error" role="alert" hidden>
+        Completed study data could not load. The review desk is unavailable.
+        <button id="retry">Try again</button>
+      </div>
+      <div id="app" hidden>
+        <div class="controls">
+          <label
+            >Value family
+            <select id="family"></select
+          ></label>
+          <div class="switches">
+            <button id="axis" aria-pressed="false">Truncate the axis</button
+            ><button id="caption" aria-pressed="false">
+              Add a causal claim
+            </button>
+          </div>
+          <label
+            >Saved collection
+            <select id="collection">
+              <option value="first">First collection</option>
+              <option value="fresh">Fresh collection</option>
+            </select></label
+          >
+        </div>
+        <div class="review-grid">
+          <div class="exhibit">
+            <figure>
+              <img id="chart" width="960" height="640" alt="" />
+              <figcaption id="caption-text"></figcaption>
+            </figure>
+            <p id="source-values" class="small"></p>
+            <a id="full-chart" target="_blank" rel="noopener"
+              >Open chart at full size ↗</a
+            >
+            <p id="geometry" class="small"></p>
+            <div class="walk">
+              <button id="play">Walk through four cells</button
+              ><button id="next">Next cell</button
+              ><span>Changes saved examples; no live inference.</span>
+            </div>
+            <details>
+              <summary>The authoring receipt</summary>
+              <p>
+                These are deliberately authored bar charts and captions. The
+                labels follow the fixed experiment rules. A nonzero axis is not
+                universally misleading.
+              </p>
+              <table>
+                <caption>
+                  Known source values and authored labels
+                </caption>
+                <tbody id="truth"></tbody>
+              </table>
+            </details>
+          </div>
+          <section class="model-readout">
+            <p id="case-id" class="eyebrow"></p>
+            <h3>What the model returned</h3>
+            <div id="arms" role="group" aria-label="Saved prompt"></div>
+            <p id="verdict" role="status"></p>
+            <div class="flags">
+              <div>
+                <span>Unsupported causal claim</span
+                ><strong id="reasoning-flag"></strong>
+              </div>
+              <div>
+                <span>Exaggerated bar baseline</span
+                ><strong id="visual-flag"></strong>
+              </div>
+            </div>
+            <h4>Its numerical evidence</h4>
+            <div id="evidence-values"></div>
+            <p id="model-reason"></p>
+            <p class="small">
+              The model’s explanation is a saved output. Check it against the
+              image and source values.
+            </p>
+            <button class="primary" id="export">Export review receipt</button>
+            <p id="export-status" role="status"></p>
+            <details>
+              <summary>Raw response and workload</summary>
+              <pre id="raw"></pre>
+              <p id="workload"></p>
+            </details>
+          </section>
+        </div>
+        <details>
+          <summary>Add a local review note</summary>
+          <form id="note-form">
+            <label for="note">Your note, stored in this browser</label
+            ><textarea id="note" rows="4" maxlength="3000"></textarea
+            ><button>Save note</button
+            ><button type="button" id="cancel">Cancel changes</button>
+            <p id="note-status" role="status"></p>
+          </form>
+        </details>
+      </div>
+    </section>
+    <section id="study">
+      <h2>Evidence before a label?</h2>
+      <p>
+        Lalai, Shah, Pfister, Varma and Guo’s
+        <a href="https://arxiv.org/abs/2603.22368v2">paper</a> separates
+        caption-level reasoning errors from visual design errors and documents
+        over-flagging of clean charts. This small extension compares three fixed
+        prompts on newly authored images. It does not reproduce their 3,015-pair
+        benchmark.
+      </p>
+      <div id="aggregate" hidden>
+        <div
+          id="accuracy-chart"
+          role="img"
+          aria-label="Joint two-label accuracy"
+        ></div>
+        <p id="interval"></p>
+      </div>
+      <details>
+        <summary>Design, controls and what can be concluded</summary>
+        <p>
+          Twelve unique value families each cross a zero/truncated axis with a
+          descriptive/causal caption. The resulting 48 pairs are balanced across
+          four label cells. Two captions share each image, so uncertainty is
+          calculated at the value-family level. These are intentionally simple
+          fixtures with visible numerical labels, not a representative sample of
+          real social-media charts.
+        </p>
+        <p>
+          Direct asks for the two judgments and an explanation. Evidence-first
+          asks for the baseline and bar values before the judgments. Explicit
+          rules supplies the authored decision criteria as a strong control. All
+          arms share the image, output schema, context budget and 384-token
+          output limit. The experimental prompts and examples were frozen before
+          collection. The opening review case was chosen afterwards to
+          illustrate a failure.
+        </p>
+        <p>
+          The original paper covers fourteen error categories and larger vision
+          models. This experiment narrows the task to two binary issues and a
+          local 2B model. Any advantage applies to this fixed suite; the
+          explicit-rule control has an instruction advantage. There is no claim
+          of better general misinformation detection.
+        </p>
+      </details>
+      <details>
+        <summary>Failures, clean-chart review and fresh agreement</summary>
+        <div id="quality-summary"></div>
+        <p>
+          Malformed or truncated responses stay in the denominator and count as
+          incorrect joint decisions. Clean-chart false positives and clean-chart
+          review rates including invalid responses are both reported. One
+          unchanged fresh collection is retained; disagreements are not rerun
+          away.
+        </p>
+        <p id="fresh-agreement"></p>
+      </details>
+      <details>
+        <summary>Reproduction and source boundaries</summary>
+        <p>
+          The protocol, inputs, prompts, request order, collector and
+          independent checker were frozen before inference. The checker
+          reconstructs every request hash, image geometry, authored label,
+          parsed outcome, confusion count and family-bootstrap result without
+          importing the collector or analyzer.
+        </p>
+        <p>
+          Original posts and benchmark images are not redistributed. The
+          released benchmark annotations require separate licensing and
+          rehydration; this project uses its own drawings and captions. The
+          author repository was read privately, not copied into this
+          application. No paid model API or social-media retrieval was used.
+        </p>
+        <p>
+          <a
+            href="https://github.com/Harsh23Kashyap/chart-evidence/blob/main/amended-instruct/PROTOCOL.md"
+            >Frozen protocol</a
+          >
+          ·
+          <a
+            href="https://github.com/Harsh23Kashyap/chart-evidence/blob/main/FINDINGS.md"
+            >Full findings and limits</a
+          >
+        </p>
+      </details>
+    </section>
+    <footer>
+      Harsh Kashyap · A controlled study of chart and caption judgments.
+    </footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>

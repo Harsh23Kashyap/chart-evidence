@@ -1,0 +1,95 @@
+{
+  "cases": 48,
+  "families": 12,
+  "responses": 144,
+  "arms": {
+    "direct": {
+      "n": 48,
+      "joint_exact": 0,
+      "invalid": 48,
+      "truncated": 48,
+      "numeric_exact": 0,
+      "clean_false_positives": 0,
+      "clean_review_including_invalid": 12,
+      "clean_denominator": 12,
+      "confusion": {
+        "reasoning_error": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 48
+        },
+        "visualization_error": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 48
+        }
+      }
+    },
+    "evidence_first": {
+      "n": 48,
+      "joint_exact": 0,
+      "invalid": 48,
+      "truncated": 48,
+      "numeric_exact": 0,
+      "clean_false_positives": 0,
+      "clean_review_including_invalid": 12,
+      "clean_denominator": 12,
+      "confusion": {
+        "reasoning_error": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 48
+        },
+        "visualization_error": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 48
+        }
+      }
+    },
+    "explicit_rule": {
+      "n": 48,
+      "joint_exact": 0,
+      "invalid": 48,
+      "truncated": 48,
+      "numeric_exact": 0,
+      "clean_false_positives": 0,
+      "clean_review_including_invalid": 12,
+      "clean_denominator": 12,
+      "confusion": {
+        "reasoning_error": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 48
+        },
+        "visualization_error": {
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 48
+        }
+      }
+    }
+  },
+  "primary_joint_accuracy_difference": 0.0,
+  "conditional_family_bootstrap95": [
+    0.0,
+    0.0
+  ],
+  "evidence_minus_rule": 0.0,
+  "family_wins": 0,
+  "family_losses": 0,
+  "family_ties": 12,
+  "transport_failures": 0
+}

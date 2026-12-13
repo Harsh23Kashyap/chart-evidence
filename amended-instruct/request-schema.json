@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "axis_start": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "first_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "second_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "reasoning_error": {
+      "type": "boolean"
+    },
+    "visualization_error": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "axis_start",
+    "first_value",
+    "second_value",
+    "reasoning_error",
+    "visualization_error",
+    "reason"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,95 @@
+{
+  "cases": 48,
+  "families": 12,
+  "responses": 144,
+  "arms": {
+    "direct": {
+      "n": 48,
+      "joint_exact": 19,
+      "invalid": 5,
+      "truncated": 5,
+      "numeric_exact": 43,
+      "clean_false_positives": 0,
+      "clean_review_including_invalid": 0,
+      "clean_denominator": 12,
+      "confusion": {
+        "reasoning_error": {
+          "tp": 17,
+          "tn": 24,
+          "fp": 0,
+          "fn": 2,
+          "invalid": 5
+        },
+        "visualization_error": {
+          "tp": 0,
+          "tn": 21,
+          "fp": 0,
+          "fn": 22,
+          "invalid": 5
+        }
+      }
+    },
+    "evidence_first": {
+      "n": 48,
+      "joint_exact": 24,
+      "invalid": 2,
+      "truncated": 2,
+      "numeric_exact": 46,
+      "clean_false_positives": 0,
+      "clean_review_including_invalid": 0,
+      "clean_denominator": 12,
+      "confusion": {
+        "reasoning_error": {
+          "tp": 24,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 2
+        },
+        "visualization_error": {
+          "tp": 0,
+          "tn": 24,
+          "fp": 0,
+          "fn": 22,
+          "invalid": 2
+        }
+      }
+    },
+    "explicit_rule": {
+      "n": 48,
+      "joint_exact": 23,
+      "invalid": 5,
+      "truncated": 5,
+      "numeric_exact": 43,
+      "clean_false_positives": 0,
+      "clean_review_including_invalid": 0,
+      "clean_denominator": 12,
+      "confusion": {
+        "reasoning_error": {
+          "tp": 21,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "invalid": 5
+        },
+        "visualization_error": {
+          "tp": 0,
+          "tn": 23,
+          "fp": 0,
+          "fn": 20,
+          "invalid": 5
+        }
+      }
+    }
+  },
+  "primary_joint_accuracy_difference": 0.10416666666666667,
+  "conditional_family_bootstrap95": [
+    0.041666666666666664,
+    0.16666666666666666
+  ],
+  "evidence_minus_rule": 0.020833333333333332,
+  "family_wins": 5,
+  "family_losses": 0,
+  "family_ties": 7,
+  "transport_failures": 0
+}

@@ -1,0 +1,14 @@
+{
+  "release": "v0.40.22",
+  "source": "https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-darwin.tgz",
+  "release_asset_id": 863876069,
+  "registry_digest": "sha256:52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042",
+  "download_sha256": "52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042",
+  "binary_sha256": "b832300874dd6fa293feffe4c876266e7a3b01e403368bc2b1c4c7d58c0717e9",
+  "server_version": {
+    "version": "0.40.22"
+  },
+  "existing_service_version": {
+    "version": "0.17.4"
+  }
+}

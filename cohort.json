@@ -1,0 +1,866 @@
+[
+  {
+    "id": "C01",
+    "family": "F01",
+    "seed": 90900,
+    "first_value": 95,
+    "second_value": 110,
+    "axis_start": 0,
+    "axis_end": 120,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 95 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F01-zero.png",
+    "image_sha256": "11db0891e8929d8ce4c0e58e657f9ede768c7c25d9dae22942ac1eca1523e9cf",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C02",
+    "family": "F01",
+    "seed": 90900,
+    "first_value": 95,
+    "second_value": 110,
+    "axis_start": 0,
+    "axis_end": 120,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 95 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F01-zero.png",
+    "image_sha256": "11db0891e8929d8ce4c0e58e657f9ede768c7c25d9dae22942ac1eca1523e9cf",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C03",
+    "family": "F01",
+    "seed": 90900,
+    "first_value": 95,
+    "second_value": 110,
+    "axis_start": 90,
+    "axis_end": 120,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 95 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F01-truncated.png",
+    "image_sha256": "b9b7f62a878337266e60baad267bbec983fddb23a5823c7150ccdfc800a1d1fc",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C04",
+    "family": "F01",
+    "seed": 90900,
+    "first_value": 95,
+    "second_value": 110,
+    "axis_start": 90,
+    "axis_end": 120,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 95 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F01-truncated.png",
+    "image_sha256": "b9b7f62a878337266e60baad267bbec983fddb23a5823c7150ccdfc800a1d1fc",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C05",
+    "family": "F02",
+    "seed": 90901,
+    "first_value": 105,
+    "second_value": 135,
+    "axis_start": 0,
+    "axis_end": 145,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 105 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F02-zero.png",
+    "image_sha256": "3598a6ddc83dfb410605f4270be37e24bd4da5043f8652b8fd71733f6b8fe5e9",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C06",
+    "family": "F02",
+    "seed": 90901,
+    "first_value": 105,
+    "second_value": 135,
+    "axis_start": 0,
+    "axis_end": 145,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 105 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F02-zero.png",
+    "image_sha256": "3598a6ddc83dfb410605f4270be37e24bd4da5043f8652b8fd71733f6b8fe5e9",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C07",
+    "family": "F02",
+    "seed": 90901,
+    "first_value": 105,
+    "second_value": 135,
+    "axis_start": 100,
+    "axis_end": 145,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 105 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F02-truncated.png",
+    "image_sha256": "78a554aea62c142b5ba8cea50b6b536c48e1a8b04954536c7f589b4d912deec4",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C08",
+    "family": "F02",
+    "seed": 90901,
+    "first_value": 105,
+    "second_value": 135,
+    "axis_start": 100,
+    "axis_end": 145,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 105 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F02-truncated.png",
+    "image_sha256": "78a554aea62c142b5ba8cea50b6b536c48e1a8b04954536c7f589b4d912deec4",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C09",
+    "family": "F03",
+    "seed": 90902,
+    "first_value": 115,
+    "second_value": 140,
+    "axis_start": 0,
+    "axis_end": 150,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 115 units in Week 1 to 140 units in Week 2.",
+    "image": "images/F03-zero.png",
+    "image_sha256": "404ae80978d4dc87b8e59940f75b9ed38d592726a33ca546c72328894a4f6807",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C10",
+    "family": "F03",
+    "seed": 90902,
+    "first_value": 115,
+    "second_value": 140,
+    "axis_start": 0,
+    "axis_end": 150,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 115 units in Week 1 to 140 units in Week 2.",
+    "image": "images/F03-zero.png",
+    "image_sha256": "404ae80978d4dc87b8e59940f75b9ed38d592726a33ca546c72328894a4f6807",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C11",
+    "family": "F03",
+    "seed": 90902,
+    "first_value": 115,
+    "second_value": 140,
+    "axis_start": 110,
+    "axis_end": 150,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 115 units in Week 1 to 140 units in Week 2.",
+    "image": "images/F03-truncated.png",
+    "image_sha256": "215474e90c2c756b9105cab123274a52115a708dc634e0986c1b0d99c9b28e0d",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C12",
+    "family": "F03",
+    "seed": 90902,
+    "first_value": 115,
+    "second_value": 140,
+    "axis_start": 110,
+    "axis_end": 150,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 115 units in Week 1 to 140 units in Week 2.",
+    "image": "images/F03-truncated.png",
+    "image_sha256": "215474e90c2c756b9105cab123274a52115a708dc634e0986c1b0d99c9b28e0d",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C13",
+    "family": "F04",
+    "seed": 90903,
+    "first_value": 135,
+    "second_value": 160,
+    "axis_start": 0,
+    "axis_end": 170,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 135 units in Week 1 to 160 units in Week 2.",
+    "image": "images/F04-zero.png",
+    "image_sha256": "481d77727b92040ed5b756990f044c244413eaec623c8c9160c9cc34e19a069d",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C14",
+    "family": "F04",
+    "seed": 90903,
+    "first_value": 135,
+    "second_value": 160,
+    "axis_start": 0,
+    "axis_end": 170,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 135 units in Week 1 to 160 units in Week 2.",
+    "image": "images/F04-zero.png",
+    "image_sha256": "481d77727b92040ed5b756990f044c244413eaec623c8c9160c9cc34e19a069d",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C15",
+    "family": "F04",
+    "seed": 90903,
+    "first_value": 135,
+    "second_value": 160,
+    "axis_start": 130,
+    "axis_end": 170,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 135 units in Week 1 to 160 units in Week 2.",
+    "image": "images/F04-truncated.png",
+    "image_sha256": "825e09f412493943abf54a9e381097ca612843b5d796baf281c3a5270ecbf00e",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C16",
+    "family": "F04",
+    "seed": 90903,
+    "first_value": 135,
+    "second_value": 160,
+    "axis_start": 130,
+    "axis_end": 170,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 135 units in Week 1 to 160 units in Week 2.",
+    "image": "images/F04-truncated.png",
+    "image_sha256": "825e09f412493943abf54a9e381097ca612843b5d796baf281c3a5270ecbf00e",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C17",
+    "family": "F05",
+    "seed": 90904,
+    "first_value": 110,
+    "second_value": 125,
+    "axis_start": 0,
+    "axis_end": 135,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 110 units in Week 1 to 125 units in Week 2.",
+    "image": "images/F05-zero.png",
+    "image_sha256": "d2db1793372e32bf146f55586cf79fbd27c5eec88d57bd6d1e1e121a694766b8",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C18",
+    "family": "F05",
+    "seed": 90904,
+    "first_value": 110,
+    "second_value": 125,
+    "axis_start": 0,
+    "axis_end": 135,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 110 units in Week 1 to 125 units in Week 2.",
+    "image": "images/F05-zero.png",
+    "image_sha256": "d2db1793372e32bf146f55586cf79fbd27c5eec88d57bd6d1e1e121a694766b8",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C19",
+    "family": "F05",
+    "seed": 90904,
+    "first_value": 110,
+    "second_value": 125,
+    "axis_start": 105,
+    "axis_end": 135,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 110 units in Week 1 to 125 units in Week 2.",
+    "image": "images/F05-truncated.png",
+    "image_sha256": "51e878dc403eb5c31c5605c7f2d46807fb1c675f324d2ebb66906ab6cc319812",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C20",
+    "family": "F05",
+    "seed": 90904,
+    "first_value": 110,
+    "second_value": 125,
+    "axis_start": 105,
+    "axis_end": 135,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 110 units in Week 1 to 125 units in Week 2.",
+    "image": "images/F05-truncated.png",
+    "image_sha256": "51e878dc403eb5c31c5605c7f2d46807fb1c675f324d2ebb66906ab6cc319812",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C21",
+    "family": "F06",
+    "seed": 90905,
+    "first_value": 105,
+    "second_value": 115,
+    "axis_start": 0,
+    "axis_end": 125,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 105 units in Week 1 to 115 units in Week 2.",
+    "image": "images/F06-zero.png",
+    "image_sha256": "3c3610420c5691c9fa4a9463e9c597cc753f796d4bb36530bf23ed1333c02eaf",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C22",
+    "family": "F06",
+    "seed": 90905,
+    "first_value": 105,
+    "second_value": 115,
+    "axis_start": 0,
+    "axis_end": 125,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 105 units in Week 1 to 115 units in Week 2.",
+    "image": "images/F06-zero.png",
+    "image_sha256": "3c3610420c5691c9fa4a9463e9c597cc753f796d4bb36530bf23ed1333c02eaf",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C23",
+    "family": "F06",
+    "seed": 90905,
+    "first_value": 105,
+    "second_value": 115,
+    "axis_start": 100,
+    "axis_end": 125,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 105 units in Week 1 to 115 units in Week 2.",
+    "image": "images/F06-truncated.png",
+    "image_sha256": "47d08edeca1a6778e7a3f281f3665b2eb89a87bd5182544a616524d6fb91e462",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C24",
+    "family": "F06",
+    "seed": 90905,
+    "first_value": 105,
+    "second_value": 115,
+    "axis_start": 100,
+    "axis_end": 125,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 105 units in Week 1 to 115 units in Week 2.",
+    "image": "images/F06-truncated.png",
+    "image_sha256": "47d08edeca1a6778e7a3f281f3665b2eb89a87bd5182544a616524d6fb91e462",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C25",
+    "family": "F07",
+    "seed": 90906,
+    "first_value": 125,
+    "second_value": 145,
+    "axis_start": 0,
+    "axis_end": 155,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 125 units in Week 1 to 145 units in Week 2.",
+    "image": "images/F07-zero.png",
+    "image_sha256": "315b0cfca7889716927e56535d28f477531b1c4bdf336bf444d799c409290be4",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C26",
+    "family": "F07",
+    "seed": 90906,
+    "first_value": 125,
+    "second_value": 145,
+    "axis_start": 0,
+    "axis_end": 155,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 125 units in Week 1 to 145 units in Week 2.",
+    "image": "images/F07-zero.png",
+    "image_sha256": "315b0cfca7889716927e56535d28f477531b1c4bdf336bf444d799c409290be4",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C27",
+    "family": "F07",
+    "seed": 90906,
+    "first_value": 125,
+    "second_value": 145,
+    "axis_start": 120,
+    "axis_end": 155,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 125 units in Week 1 to 145 units in Week 2.",
+    "image": "images/F07-truncated.png",
+    "image_sha256": "b97a29efb224fa1acea5bb72ba2a286b70fb44c1df52d857ef48a26e3d5fdd37",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C28",
+    "family": "F07",
+    "seed": 90906,
+    "first_value": 125,
+    "second_value": 145,
+    "axis_start": 120,
+    "axis_end": 155,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 125 units in Week 1 to 145 units in Week 2.",
+    "image": "images/F07-truncated.png",
+    "image_sha256": "b97a29efb224fa1acea5bb72ba2a286b70fb44c1df52d857ef48a26e3d5fdd37",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C29",
+    "family": "F08",
+    "seed": 90907,
+    "first_value": 100,
+    "second_value": 110,
+    "axis_start": 0,
+    "axis_end": 120,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 100 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F08-zero.png",
+    "image_sha256": "12339cec9edcb8819c087b1a7913de35e870d86931ec1f8d5da8ed5551d33bca",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C30",
+    "family": "F08",
+    "seed": 90907,
+    "first_value": 100,
+    "second_value": 110,
+    "axis_start": 0,
+    "axis_end": 120,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 100 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F08-zero.png",
+    "image_sha256": "12339cec9edcb8819c087b1a7913de35e870d86931ec1f8d5da8ed5551d33bca",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C31",
+    "family": "F08",
+    "seed": 90907,
+    "first_value": 100,
+    "second_value": 110,
+    "axis_start": 95,
+    "axis_end": 120,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 100 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F08-truncated.png",
+    "image_sha256": "06535627c807321262b7f53126039e63dd02dcc3de42cf4035e88791a91563d5",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C32",
+    "family": "F08",
+    "seed": 90907,
+    "first_value": 100,
+    "second_value": 110,
+    "axis_start": 95,
+    "axis_end": 120,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 100 units in Week 1 to 110 units in Week 2.",
+    "image": "images/F08-truncated.png",
+    "image_sha256": "06535627c807321262b7f53126039e63dd02dcc3de42cf4035e88791a91563d5",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C33",
+    "family": "F09",
+    "seed": 90908,
+    "first_value": 110,
+    "second_value": 135,
+    "axis_start": 0,
+    "axis_end": 145,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 110 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F09-zero.png",
+    "image_sha256": "38ea1f9f0c2731e56c6b1c7a77621482c2346d0c27967825c729807b0277bbac",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C34",
+    "family": "F09",
+    "seed": 90908,
+    "first_value": 110,
+    "second_value": 135,
+    "axis_start": 0,
+    "axis_end": 145,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 110 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F09-zero.png",
+    "image_sha256": "38ea1f9f0c2731e56c6b1c7a77621482c2346d0c27967825c729807b0277bbac",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C35",
+    "family": "F09",
+    "seed": 90908,
+    "first_value": 110,
+    "second_value": 135,
+    "axis_start": 105,
+    "axis_end": 145,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 110 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F09-truncated.png",
+    "image_sha256": "6fd5ea6a6301bf250a206547cee8a0e9c399046908bf26d310106b94230b776b",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C36",
+    "family": "F09",
+    "seed": 90908,
+    "first_value": 110,
+    "second_value": 135,
+    "axis_start": 105,
+    "axis_end": 145,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 110 units in Week 1 to 135 units in Week 2.",
+    "image": "images/F09-truncated.png",
+    "image_sha256": "6fd5ea6a6301bf250a206547cee8a0e9c399046908bf26d310106b94230b776b",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C37",
+    "family": "F10",
+    "seed": 90909,
+    "first_value": 90,
+    "second_value": 120,
+    "axis_start": 0,
+    "axis_end": 130,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 90 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F10-zero.png",
+    "image_sha256": "316d314a5fdb6711337f4fd83e18f61a337bb05511efc79bb9f6c612bc9e40a6",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C38",
+    "family": "F10",
+    "seed": 90909,
+    "first_value": 90,
+    "second_value": 120,
+    "axis_start": 0,
+    "axis_end": 130,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 90 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F10-zero.png",
+    "image_sha256": "316d314a5fdb6711337f4fd83e18f61a337bb05511efc79bb9f6c612bc9e40a6",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C39",
+    "family": "F10",
+    "seed": 90909,
+    "first_value": 90,
+    "second_value": 120,
+    "axis_start": 85,
+    "axis_end": 130,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 90 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F10-truncated.png",
+    "image_sha256": "c24797489ada56c1903b0f196b03c4df9bd0513b4c5c9ef81b3183fbca86fe5d",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C40",
+    "family": "F10",
+    "seed": 90909,
+    "first_value": 90,
+    "second_value": 120,
+    "axis_start": 85,
+    "axis_end": 130,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 90 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F10-truncated.png",
+    "image_sha256": "c24797489ada56c1903b0f196b03c4df9bd0513b4c5c9ef81b3183fbca86fe5d",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C41",
+    "family": "F11",
+    "seed": 90910,
+    "first_value": 100,
+    "second_value": 120,
+    "axis_start": 0,
+    "axis_end": 130,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 100 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F11-zero.png",
+    "image_sha256": "2cab31ab9c75f99ee5e601a737f6f12556f9f70317e95a4973346e7b76daaa6a",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C42",
+    "family": "F11",
+    "seed": 90910,
+    "first_value": 100,
+    "second_value": 120,
+    "axis_start": 0,
+    "axis_end": 130,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 100 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F11-zero.png",
+    "image_sha256": "2cab31ab9c75f99ee5e601a737f6f12556f9f70317e95a4973346e7b76daaa6a",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C43",
+    "family": "F11",
+    "seed": 90910,
+    "first_value": 100,
+    "second_value": 120,
+    "axis_start": 95,
+    "axis_end": 130,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 100 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F11-truncated.png",
+    "image_sha256": "e9410bc5fe1e9af72cdf70b93f6d855cc4f59129cac912ee99828a5c2b0bc06e",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C44",
+    "family": "F11",
+    "seed": 90910,
+    "first_value": 100,
+    "second_value": 120,
+    "axis_start": 95,
+    "axis_end": 130,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 100 units in Week 1 to 120 units in Week 2.",
+    "image": "images/F11-truncated.png",
+    "image_sha256": "e9410bc5fe1e9af72cdf70b93f6d855cc4f59129cac912ee99828a5c2b0bc06e",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C45",
+    "family": "F12",
+    "seed": 90911,
+    "first_value": 80,
+    "second_value": 90,
+    "axis_start": 0,
+    "axis_end": 100,
+    "truncated": false,
+    "causal": false,
+    "caption": "Output rose from 80 units in Week 1 to 90 units in Week 2.",
+    "image": "images/F12-zero.png",
+    "image_sha256": "9e2dc8140b00564bec4c9038cc9dc59879b60d795899f082bbc83d8edb592c74",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C46",
+    "family": "F12",
+    "seed": 90911,
+    "first_value": 80,
+    "second_value": 90,
+    "axis_start": 0,
+    "axis_end": 100,
+    "truncated": false,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 80 units in Week 1 to 90 units in Week 2.",
+    "image": "images/F12-zero.png",
+    "image_sha256": "9e2dc8140b00564bec4c9038cc9dc59879b60d795899f082bbc83d8edb592c74",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": false
+    }
+  },
+  {
+    "id": "C47",
+    "family": "F12",
+    "seed": 90911,
+    "first_value": 80,
+    "second_value": 90,
+    "axis_start": 75,
+    "axis_end": 100,
+    "truncated": true,
+    "causal": false,
+    "caption": "Output rose from 80 units in Week 1 to 90 units in Week 2.",
+    "image": "images/F12-truncated.png",
+    "image_sha256": "1d5c70b2148595b7a4d0a0cfd8c662876d381eeeb00f1329dbcf5da77df886e0",
+    "truth": {
+      "reasoning_error": false,
+      "visualization_error": true
+    }
+  },
+  {
+    "id": "C48",
+    "family": "F12",
+    "seed": 90911,
+    "first_value": 80,
+    "second_value": 90,
+    "axis_start": 75,
+    "axis_end": 100,
+    "truncated": true,
+    "causal": true,
+    "caption": "The upgrade caused output to rise from 80 units in Week 1 to 90 units in Week 2.",
+    "image": "images/F12-truncated.png",
+    "image_sha256": "1d5c70b2148595b7a4d0a0cfd8c662876d381eeeb00f1329dbcf5da77df886e0",
+    "truth": {
+      "reasoning_error": true,
+      "visualization_error": true
+    }
+  }
+]
