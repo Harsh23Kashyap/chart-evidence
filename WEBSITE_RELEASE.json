@@ -1,5 +1,5 @@
 {
-  "website/app.mjs": "910bb4dbaec0d52cea8600187bac287ae28e8ce8aefe09185caec6272381e01c",
+  "website/app.mjs": "505880c4b8ddaa961b7b626955c61bf5937d10cebbb2e14a84d899b76251e9d3",
   "website/data.json": "3d33984e4cb64a5a4cbf8fd979b492d1bd4d236a9232941e23ec99b489f9f982",
   "website/images/F01-truncated.png": "b9b7f62a878337266e60baad267bbec983fddb23a5823c7150ccdfc800a1d1fc",
   "website/images/F01-zero.png": "11db0891e8929d8ce4c0e58e657f9ede768c7c25d9dae22942ac1eca1523e9cf",
@@ -25,6 +25,6 @@
   "website/images/F11-zero.png": "2cab31ab9c75f99ee5e601a737f6f12556f9f70317e95a4973346e7b76daaa6a",
   "website/images/F12-truncated.png": "1d5c70b2148595b7a4d0a0cfd8c662876d381eeeb00f1329dbcf5da77df886e0",
   "website/images/F12-zero.png": "9e2dc8140b00564bec4c9038cc9dc59879b60d795899f082bbc83d8edb592c74",
-  "website/index.html": "4c3959b5bf62542f2d6cadece48d3b613e4e197c1c3e7567251c417b8944c299",
-  "website/style.css": "48fd0a0859b15ca044cb797fdb8c21f1aadbee54619a9493d201d40100a26aa0"
+  "website/index.html": "8f44693fbbf6909d2363b8497ec8e6fe287e973443e028b8c2f6fb746e7a27dd",
+  "website/style.css": "56a6a913617e0ceb073fb175f056f4a5a6182937d0d5e15807cb090aef7d10e0"
 }

@@ -15,11 +15,39 @@ let data,
   timer = null,
   saved = "",
   notes = {};
-const percent = (n) => (100 * n).toFixed(1) + "%";
+const sessionValues = new Map();
+const storage = {
+  get(key) {
+    if (sessionValues.has(key)) return sessionValues.get(key);
+    try {
+      return localStorage.getItem(key) || "";
+    } catch {
+      return "";
+    }
+  },
+  set(key, value) {
+    sessionValues.set(key, value);
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+let notesPersistent = true;
+function available(ready) {
+  document
+    .querySelectorAll("#app button,#app select,#app textarea")
+    .forEach((node) => (node.disabled = !ready));
+}
+const points = (n) => (100 * n).toFixed(1);
 function stop() {
   clearInterval(timer);
   timer = null;
   $("play").textContent = "Walk through four cells";
+  $("play").setAttribute("aria-pressed", "false");
+  $("play").hidden = matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function noteKey() {
   return [current.id, collection, arm].join(":");
@@ -27,10 +55,12 @@ function noteKey() {
 function loadNote() {
   saved = notes[noteKey()] || "";
   $("note").value = saved;
-  $("note-status").textContent =
-    "Save before switching examples. Unsaved text is discarded.";
+  $("note-status").textContent = notesPersistent
+    ? "Save before switching examples. Unsaved text is discarded."
+    : "Saved notes are kept in this tab only. Export before closing or reloading; browser storage is unavailable.";
 }
 function render() {
+  if (!data) return;
   current = data.cases.find(
     (c) =>
       c.family === family && c.truncated === truncated && c.causal === causal,
@@ -42,7 +72,20 @@ function render() {
   if (!row) throw Error("Missing saved case");
   $("axis").setAttribute("aria-pressed", String(truncated));
   $("caption").setAttribute("aria-pressed", String(causal));
-  $("chart").src = current.image;
+  const image = $("chart"),
+    sourceUrl = new URL(current.image, location.href);
+  if (
+    !image.hasAttribute("src") ||
+    new URL(image.src).pathname !== sourceUrl.pathname
+  ) {
+    $("image-status").textContent = "Loading source chart…";
+    $("image-retry").hidden = true;
+    image.src = current.image;
+  } else if (image.complete && image.naturalWidth > 0) {
+    $("image-status").textContent = "";
+    $("image-retry").hidden = true;
+  }
+
   $("chart").alt =
     "Authored two-bar output chart, " +
     family +
@@ -108,6 +151,7 @@ function render() {
     name.textContent = label;
     value.textContent =
       pred && pred[key] !== null ? String(pred[key]) : "Not read";
+    value.classList.toggle("missing-value", !pred || pred[key] === null);
     cell.append(name, value);
     grid.append(cell);
   }
@@ -163,8 +207,8 @@ function overview() {
         (more > 0 ? " more" : " fewer") +
         " fully correct judgments than direct, out of 48. The paired difference is " +
         (delta > 0 ? "+" : "") +
-        percent(delta) +
-        ".";
+        points(delta) +
+        " percentage points.";
   $("axis-finding").textContent =
     "Truncated-axis cases detected in the first amended collection (out of 24 each, invalid outputs included): " +
     Object.entries(names)
@@ -194,14 +238,14 @@ function overview() {
     ? "All outputs failed the scoring rules. A zero-width interval here reflects shared failure and does not establish equivalent prompt performance."
     : "Amended first-collection difference: " +
       (delta > 0 ? "+" : "") +
-      percent(delta) +
-      ". Conditional 12-family bootstrap interval: [" +
-      s.conditional_family_bootstrap95.map(percent).join(", ") +
-      "]. Evidence-first minus explicit rules: " +
-      percent(s.evidence_minus_rule) +
-      ".";
+      points(delta) +
+      " percentage points. Conditional 12-family bootstrap interval: [" +
+      s.conditional_family_bootstrap95.map(points).join(", ") +
+      "] percentage points. Evidence-first minus explicit rules: " +
+      points(s.evidence_minus_rule) +
+      " percentage points.";
   let html =
-    '<div class="table-wrap"><table><caption>All responses remain in the denominator</caption><thead><tr><th>Collection</th><th>Prompt</th><th>Joint correct /48</th><th>Invalid</th><th>Clean false flags /12</th><th>Clean review incl. invalid /12</th><th>Numbers correct /48</th></tr></thead><tbody>';
+    '<div class="table-wrap" role="region" tabindex="0" aria-label="All saved response quality counts"><table><caption>All responses remain in the denominator</caption><thead><tr><th>Collection</th><th>Prompt</th><th>Joint correct /48</th><th>Invalid</th><th>Clean false flags /12</th><th>Clean review incl. invalid /12</th><th>Numbers correct /48</th></tr></thead><tbody>';
   for (const [run, record] of Object.entries(data.collections))
     for (const [key, label] of Object.entries(names)) {
       const a = record.summary.arms[key];
@@ -229,6 +273,15 @@ function overview() {
   $("aggregate").hidden = false;
 }
 async function load() {
+  stop();
+  data = null;
+  current = null;
+  row = null;
+  available(false);
+  $("finding").textContent = "Loading checked results…";
+  $("axis-finding").textContent = "";
+  $("quality-summary").replaceChildren();
+  $("fresh-agreement").textContent = "";
   $("loading").hidden = false;
   $("error").hidden = true;
   $("app").hidden = true;
@@ -236,14 +289,18 @@ async function load() {
   try {
     const response = await fetch("data.json");
     if (!response.ok) throw Error(response.status);
-    data = await response.json();
+    const next = await response.json();
     if (
-      data.cases.length !== 48 ||
+      !Array.isArray(next.cases) ||
+      next.cases.length !== 48 ||
       !["first", "fresh"].every(
-        (k) => data.collections[k].evaluated.length === 144,
+        (k) =>
+          Array.isArray(next.collections?.[k]?.evaluated) &&
+          next.collections[k].evaluated.length === 144,
       )
     )
       throw Error("Incomplete evidence");
+    data = next;
     const families = [...new Set(data.cases.map((c) => c.family))];
     $("family").innerHTML = families
       .map((f) => {
@@ -261,8 +318,20 @@ async function load() {
     $("collection").value = collection;
     overview();
     $("app").hidden = false;
+    available(true);
     render();
-  } catch {
+  } catch (error) {
+    data = null;
+    current = null;
+    row = null;
+    available(false);
+    $("axis-finding").textContent = "";
+    $("quality-summary").replaceChildren();
+    $("fresh-agreement").textContent = "";
+    $("error-message").textContent =
+      "Completed study data could not load (" +
+      error.message +
+      "). The review desk is unavailable; the study record remains readable.";
     $("app").hidden = true;
     $("aggregate").hidden = true;
     $("error").hidden = false;
@@ -316,6 +385,7 @@ $("next").onclick = () => {
   next();
 };
 $("play").onclick = () => {
+  if (!data) return;
   if (timer) {
     stop();
     return;
@@ -326,6 +396,7 @@ $("play").onclick = () => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let count = 0;
   $("play").textContent = "Stop walkthrough";
+  $("play").setAttribute("aria-pressed", "true");
   timer = setInterval(() => {
     next();
     count++;
@@ -339,30 +410,30 @@ new IntersectionObserver((entries) => {
   if (!entries[0].isIntersecting) stop();
 }).observe($("desk"));
 try {
-  notes = JSON.parse(localStorage.getItem("chart-evidence-notes") || "{}");
-  if (!notes || typeof notes !== "object") notes = {};
+  notes = JSON.parse(storage.get("chart-evidence-notes") || "{}");
+  if (!notes || typeof notes !== "object" || Array.isArray(notes)) notes = {};
 } catch {
   notes = {};
 }
 $("note-form").onsubmit = (e) => {
   e.preventDefault();
-  const nextNotes = { ...notes, [noteKey()]: $("note").value };
-  try {
-    localStorage.setItem("chart-evidence-notes", JSON.stringify(nextNotes));
-    notes = nextNotes;
-    saved = $("note").value;
-    $("note-status").textContent =
-      "Saved for this case, prompt and collection.";
-  } catch {
-    $("note-status").textContent =
-      "Storage unavailable. Copy your note before leaving.";
-  }
+  if (!current) return;
+  stop();
+  notes = { ...notes, [noteKey()]: $("note").value };
+  saved = $("note").value;
+  notesPersistent = storage.set("chart-evidence-notes", JSON.stringify(notes));
+  $("note-status").textContent = notesPersistent
+    ? "Saved for this case, prompt and collection."
+    : "Note kept in this tab. Export before closing or reloading; browser storage is unavailable.";
 };
 $("cancel").onclick = () => {
+  stop();
   $("note").value = saved;
   $("note-status").textContent = "Unsaved changes discarded.";
 };
 $("export").onclick = () => {
+  if (!data || !current || !row) return;
+  stop();
   const receipt = {
     schema: "chart-evidence-v1",
     source_paper: "https://arxiv.org/abs/2603.22368v2",
@@ -394,15 +465,70 @@ $("export").onclick = () => {
     "Receipt download requested with the saved output and saved local note.";
 };
 $("retry").onclick = load;
-$("theme").onclick = () => {
-  document.body.classList.toggle("dark");
-  $("theme").textContent = document.body.classList.contains("dark")
-    ? "Light view"
-    : "Dark view";
+function preference(id, cls, key) {
+  const enabled = storage.get(key) === "true";
+  document.body.classList.toggle(cls, enabled);
+  $(id).setAttribute("aria-pressed", String(enabled));
+  $(id).onclick = () => {
+    const value = document.body.classList.toggle(cls);
+    storage.set(key, String(value));
+    $(id).setAttribute("aria-pressed", String(value));
+  };
+}
+preference("theme", "dark", "chart-evidence-dark");
+preference("font", "larger", "chart-evidence-larger");
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stop);
+function imageState(image, status, retry) {
+  image.addEventListener("load", () => {
+    status.textContent = "";
+    retry.hidden = true;
+  });
+  image.addEventListener("error", () => {
+    status.textContent =
+      "Source image unavailable. The saved numbers and model output remain readable.";
+    retry.hidden = false;
+  });
+  retry.onclick = () => {
+    if (!current) return;
+    status.textContent = "Retrying source image…";
+    retry.hidden = true;
+    const url = new URL(current.image, location.href);
+    url.searchParams.set("image_retry", Date.now());
+    image.src = url.href;
+  };
+}
+imageState($("chart"), $("image-status"), $("image-retry"));
+imageState($("viewer-chart"), $("viewer-status"), $("viewer-retry"));
+function imageSize(actual) {
+  $("source-viewport").dataset.size = actual ? "actual" : "fit";
+  $("source-fit").setAttribute("aria-pressed", String(!actual));
+  $("source-actual").setAttribute("aria-pressed", String(actual));
+  $("source-viewport").scrollTo(0, 0);
+}
+$("source-fit").onclick = () => imageSize(false);
+$("source-actual").onclick = () => imageSize(true);
+$("full-chart").onclick = (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (!current) return;
+  stop();
+  imageSize(false);
+  $("source-title").textContent = current.id + " · source chart";
+  $("viewer-caption").textContent = current.caption;
+  $("viewer-status").textContent = "Loading source chart…";
+  $("viewer-retry").hidden = true;
+  $("viewer-chart").alt = $("chart").alt;
+  $("viewer-chart").src = current.image;
+  $("source-viewer").showModal();
 };
-$("font").onclick = () => {
-  const large = document.body.style.getPropertyValue("--body");
-  document.body.style.setProperty("--body", large ? "" : "1.2rem");
-  $("font").textContent = large ? "Larger text" : "Standard text";
-};
+$("source-viewer").addEventListener("close", () => {
+  const active = document.activeElement;
+  if (
+    data &&
+    !$("app").hidden &&
+    (active === document.body || $("source-viewer").contains(active))
+  ) {
+    $("full-chart").focus({ preventScroll: true });
+  }
+});
 load();
