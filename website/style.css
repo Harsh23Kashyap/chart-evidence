@@ -638,3 +638,43 @@ dialog[open] {
   font: inherit;
   color: var(--slate);
 }
+
+/* Reserve the saved-summary slot so loading does not move the review desk. */
+.opening-bottom > div {
+  container-type: inline-size;
+}
+#finding {
+  min-height: 3lh;
+}
+#axis-finding {
+  min-height: 5lh;
+  margin: 0 0 20px;
+}
+@container (max-width: 350px) {
+  #finding {
+    min-height: 4lh;
+  }
+  #axis-finding {
+    min-height: 6lh;
+  }
+}
+@container (min-width: 550px) {
+  #finding {
+    min-height: 2lh;
+  }
+  #axis-finding {
+    min-height: 3lh;
+  }
+}
+.larger #finding {
+  min-height: 5lh;
+}
+.larger #axis-finding {
+  min-height: 7lh;
+}
+@media print {
+  #finding,
+  #axis-finding {
+    min-height: 0;
+  }
+}
