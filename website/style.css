@@ -678,3 +678,12 @@ dialog[open] {
     min-height: 0;
   }
 }
+
+@media (max-width: 420px) {
+  .section-head h2 { min-inline-size: 0; overflow-wrap: anywhere; }
+  .flags > div { flex-wrap: wrap; gap: .5em; }
+  .flags span { max-inline-size: 100%; }
+  .flags strong { white-space: normal; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .bar-row > span { min-inline-size: 0; overflow-wrap: anywhere; }
+}
